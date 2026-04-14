@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kottekudiyil Stores – Thrikkariyoor, Kerala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:    #1a4a2e;
+      --green-mid:#2d6b42;
+      --gold:     #c9a44e;
+      --gold-lt:  #e8c97a;
+      --cream:    #f7f2e8;
+      --brown:    #3d2b1f;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(26,74,46,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,164,78,0.25);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--gold-lt);
+      letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--green);
+      overflow: hidden; position: relative;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 4rem 5rem;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--white); margin-bottom: 0.3rem;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--gold-lt);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1rem; color: rgba(255,255,255,0.65);
+      line-height: 1.7; margin: 1.8rem 0 2.5rem;
+      max-width: 380px;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--brown);
+      padding: 0.85rem 2.2rem; border-radius: 3px;
+      font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4); color: var(--white);
+      padding: 0.85rem 2.2rem; border-radius: 3px;
+      font-weight: 500; font-size: 0.85rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-lt); background: rgba(201,164,78,0.1); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    /* Decorative layered background for hero right */
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(201,164,78,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(45,107,66,0.4) 0%, transparent 50%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.03) 30px,
+        rgba(255,255,255,0.03) 31px
+      );
+    }
+    .hero-badge {
+      position: absolute; top: 50%; left: 50%; 
+      transform: translate(-50%, -50%);
+      width: 340px; height: 340px;
+      border: 1px solid rgba(201,164,78,0.35);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .hero-badge::before {
+      content: '';
+      position: absolute; inset: 15px;
+      border: 1px solid rgba(201,164,78,0.2);
+      border-radius: 50%;
+    }
+    .badge-icon { font-size: 3.5rem; margin-bottom: 0.8rem; }
+    .badge-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--white); line-height: 1.2;
+    }
+    .badge-sub {
+      font-size: 0.75rem; color: var(--gold);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--green-mid); font-weight: 600;
+      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 30px; height: 1px; background: var(--green-mid);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--green); margin-bottom: 1.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--white);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      padding: 6rem 5rem;
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.8;
+      color: #5a4033; margin-bottom: 1.2rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .stat-box {
+      padding: 1.5rem;
+      border: 1px solid rgba(26,74,46,0.12);
+      border-radius: 4px;
+      background: var(--cream);
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--green); display: block;
+    }
+    .stat-txt { font-size: 0.78rem; color: #7a6050; letter-spacing: 0.05em; }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--green);
+      border-radius: 6px; padding: 3rem;
+      position: relative; overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,164,78,0.25) 0%, transparent 70%);
+    }
+    .about-card-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .about-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .about-card p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; }
+    .about-card-accent {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.8;
+    }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--cream); padding: 6rem 5rem; }
+    .products-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+    .products-header .section-label { justify-content: center; }
+    .products-header .section-label::before { display: none; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid rgba(26,74,46,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(26,74,46,0.12);
+    }
+    .product-card-top {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative;
+    }
+    .pc-groceries { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+    .pc-grains    { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
+    .pc-spices    { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .pc-oils      { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+    .pc-dairy     { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+    .pc-household { background: linear-gradient(135deg, #e8eaf6, #c5cae9); }
+    .product-card-body { padding: 1.2rem 1.4rem 1.5rem; }
+    .product-card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--green); margin-bottom: 0.4rem;
+    }
+    .product-card-body p { font-size: 0.82rem; color: #7a6050; line-height: 1.6; }
+
+    /* ── WHY US ── */
+    .why {
+      background: var(--green);
+      padding: 6rem 5rem;
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .why .section-label { color: var(--gold); }
+    .why .section-label::before { background: var(--gold); }
+    .why .section-title { color: var(--white); }
+    .why-lead {
+      font-size: 1rem; color: rgba(255,255,255,0.7);
+      line-height: 1.8; margin-bottom: 2.5rem;
+    }
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+    .why-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      color: rgba(255,255,255,0.85); font-size: 0.9rem; line-height: 1.6;
+    }
+    .why-list li .check {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(201,164,78,0.2); border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.7rem; color: var(--gold); margin-top: 1px;
+    }
+    .why-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+    .why-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 1.5rem;
+      backdrop-filter: blur(5px);
+      transition: background 0.3s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.1); }
+    .why-card-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .why-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem; color: var(--gold-lt);
+      margin-bottom: 0.4rem;
+    }
+    .why-card p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--white); padding: 6rem 5rem; }
+    .testimonials .section-label,
+    .testimonials .section-title { text-align: center; justify-content: center; }
+    .testimonials .section-label::before { display: none; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 3rem;
+    }
+    .testi-card {
+      background: var(--cream);
+      border-radius: 6px; padding: 2rem;
+      border-bottom: 3px solid var(--green);
+    }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+    .testi-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 0.95rem;
+      line-height: 1.7; color: var(--brown); margin-bottom: 1.2rem;
+    }
+    .testi-author { font-size: 0.78rem; font-weight: 600; color: var(--green-mid); letter-spacing: 0.05em; }
+
+    /* ── INFO / CONTACT ── */
+    .info {
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; padding: 0;
+    }
+    .info-map {
+      background: var(--green);
+      padding: 5rem; display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .info-map::before {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,164,78,0.15) 0%, transparent 70%);
+    }
+    .info-map .section-label { color: var(--gold); }
+    .info-map .section-label::before { background: var(--gold); }
+    .info-map .section-title { color: var(--white); margin-bottom: 2.5rem; }
+    .info-detail {
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem;
+      position: relative; z-index: 2;
+    }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(201,164,78,0.15);
+      border: 1px solid rgba(201,164,78,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .info-detail-text { }
+    .info-detail-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 0.2rem;
+    }
+    .info-detail-val {
+      font-size: 0.92rem; color: rgba(255,255,255,0.85); line-height: 1.5;
+    }
+    .info-detail-val a { color: rgba(255,255,255,0.85); text-decoration: none; }
+    .info-detail-val a:hover { color: var(--gold-lt); }
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      margin-top: 2rem;
+      background: var(--gold); color: var(--brown);
+      padding: 0.9rem 2rem; border-radius: 3px;
+      font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      position: relative; z-index: 2;
+      width: fit-content;
+    }
+    .map-btn:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .info-hours {
+      background: var(--white); padding: 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hours-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--green);
+      margin-bottom: 2rem;
+    }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(26,74,46,0.08);
+      font-size: 0.88rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-weight: 500; color: var(--brown); }
+    .hours-time { color: var(--green-mid); font-weight: 600; }
+    .hours-tag {
+      display: inline-block; margin-left: 0.5rem;
+      background: #e8f5e9; color: var(--green);
+      font-size: 0.65rem; padding: 0.15rem 0.5rem;
+      border-radius: 2px; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .closed { color: #c0392b !important; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      padding: 3rem 5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--gold-lt); font-weight: 700;
+    }
+    .footer-brand span { color: rgba(255,255,255,0.6); font-weight: 300; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+      text-decoration: none; letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-lt); }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── HERO ANIMATION ── */
+    .hero-eyebrow { animation: fadeUp 0.8s ease 0.2s both; }
+    .hero h1      { animation: fadeUp 0.8s ease 0.4s both; }
+    .hero-sub     { animation: fadeUp 0.8s ease 0.6s both; }
+    .hero-cta     { animation: fadeUp 0.8s ease 0.8s both; }
+    .hero-badge   { animation: fadeIn 1.2s ease 0.5s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+      to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      .about, .why, .info { grid-template-columns: 1fr; }
+      .about { padding: 4rem 2rem; }
+      .products { padding: 4rem 2rem; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .why { padding: 4rem 2rem; }
+      .info-map, .info-hours { padding: 3rem 2rem; }
+      footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Kottekudiyil <span>Stores</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Thrikkariyoor, Kerala &nbsp;·&nbsp; Est. Local Favourite</div>
+    <h1>Kottekudiyil<em>Stores</em></h1>
+    <p class="hero-sub">Your trusted neighbourhood grocery store in the heart of Thrikkariyoor — bringing you fresh produce, quality grains, spices, and daily essentials with a smile.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Explore Products ↓</a>
+      <a href="#contact" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-badge">
+      <div class="badge-icon">🛒</div>
+      <div class="badge-label">Your Local Grocery Destination</div>
+      <div class="badge-sub">Thrikkariyoor · Kerala</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-label reveal">Our Story</div>
+    <h2 class="section-title reveal reveal-delay-1">Serving the Community with Care</h2>
+    <p class="reveal reveal-delay-2">Kottekudiyil Stores has been a cornerstone of the Thrikkariyoor community, offering a wide range of groceries, provisions, and everyday essentials. We take pride in sourcing quality products that our neighbours trust.</p>
+    <p class="reveal reveal-delay-3">From fresh grains and aromatic spices to household staples, we ensure every shelf is stocked with items you need — all at honest, fair prices.</p>
+    <div class="about-stats reveal reveal-delay-4">
+      <div class="stat-box">
+        <span class="stat-num">100+</span>
+        <span class="stat-txt">Product Varieties</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">★ 4.5</span>
+        <span class="stat-txt">Google Rating</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">Daily</span>
+        <span class="stat-txt">Fresh Stock</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">Local</span>
+        <span class="stat-txt">Community Trusted</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal reveal-delay-3">
+    <div class="about-card">
+      <div class="about-card-icon">🌿</div>
+      <h3>Quality You Can Trust</h3>
+      <p>We carefully select every product on our shelves — from sun-dried spices and hand-picked grains to fresh coconut oil and premium pulses — ensuring the best for your family.</p>
+      <div class="about-card-accent">Est. Thrikkariyoor</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal reveal-delay-1">Everything Your Home Needs</h2>
+    <p class="reveal reveal-delay-2" style="color:#7a6050;font-size:0.9rem;line-height:1.7;">From staples to specialties, we stock a wide variety of grocery items to make your everyday shopping convenient and complete.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-card-top pc-groceries">🥦</div>
+      <div class="product-card-body">
+        <h3>Fresh Vegetables & Fruits</h3>
+        <p>Locally sourced fresh produce including vegetables, fruits, and leafy greens arriving daily.</p>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-card-top pc-grains">🌾</div>
+      <div class="product-card-body">
+        <h3>Rice, Grains & Pulses</h3>
+        <p>Premium quality rice varieties, lentils, chickpeas, and all your essential grains and dals.</p>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-card-top pc-spices">🌶️</div>
+      <div class="product-card-body">
+        <h3>Spices & Condiments</h3>
+        <p>Authentic Kerala spices — chilli, turmeric, coriander, pepper, and aromatic masalas.</p>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-card-top pc-oils">🫙</div>
+      <div class="product-card-body">
+        <h3>Oils & Ghee</h3>
+        <p>Pure coconut oil, sunflower oil, mustard oil, and premium desi ghee for your kitchen.</p>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-4">
+      <div class="product-card-top pc-dairy">🥛</div>
+      <div class="product-card-body">
+        <h3>Dairy & Beverages</h3>
+        <p>Milk, curd, butter, tea, coffee, and your favourite packaged beverages and health drinks.</p>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-5">
+      <div class="product-card-top pc-household">🧹</div>
+      <div class="product-card-body">
+        <h3>Household Essentials</h3>
+        <p>Cleaning supplies, soaps, personal care, and all the daily-use household necessities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-text">
+    <div class="section-label reveal">Why Choose Us</div>
+    <h2 class="section-title reveal reveal-delay-1">More Than Just a Store</h2>
+    <p class="why-lead reveal reveal-delay-2">We are not just a grocery store — we are part of your family's daily life. Built on trust, community bonds, and an unwavering commitment to quality.</p>
+    <ul class="why-list">
+      <li class="reveal reveal-delay-2">
+        <div class="check">✓</div>
+        <span>Fresh stock replenished daily to ensure maximum quality and freshness</span>
+      </li>
+      <li class="reveal reveal-delay-3">
+        <div class="check">✓</div>
+        <span>Fair and transparent pricing with no hidden costs</span>
+      </li>
+      <li class="reveal reveal-delay-3">
+        <div class="check">✓</div>
+        <span>Friendly, helpful staff who know your preferences and needs</span>
+      </li>
+      <li class="reveal reveal-delay-4">
+        <div class="check">✓</div>
+        <span>Wide selection of local Kerala brands alongside popular national brands</span>
+      </li>
+      <li class="reveal reveal-delay-4">
+        <div class="check">✓</div>
+        <span>Conveniently located in Thrikkariyoor, serving the local community</span>
+      </li>
+    </ul>
+  </div>
+  <div class="why-cards">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-card-icon">🤝</div>
+      <h4>Community First</h4>
+      <p>Rooted in the Thrikkariyoor community, we support local suppliers and our neighbourhood.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-card-icon">✅</div>
+      <h4>Quality Assured</h4>
+      <p>Every product is carefully checked before it reaches our shelves. Your trust is our priority.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-card-icon">💰</div>
+      <h4>Best Value</h4>
+      <p>We keep our prices fair and competitive so quality groceries are accessible to everyone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label reveal" style="justify-content:center;">What Customers Say</div>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Loved by the Community</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"One of the best local stores in Thrikkariyoor. Always has fresh stock and the owner is very friendly and helpful!"</blockquote>
+      <div class="testi-author">— Local Resident, Thrikkariyoor</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"Great variety of products, fair prices, and a welcoming atmosphere. My go-to store for all grocery needs."</blockquote>
+      <div class="testi-author">— Regular Customer</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-stars">★★★★☆</div>
+      <blockquote>"Convenient location and well-stocked shelves. The spices and grains here are always fresh and of good quality."</blockquote>
+      <div class="testi-author">— Neighbourhood Customer</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / INFO -->
+<div class="info" id="contact">
+  <div class="info-map">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Visit Kottekudiyil Stores</h2>
+    <div class="info-detail">
+      <div class="info-icon">📍</div>
+      <div class="info-detail-text">
+        <div class="info-detail-label">Address</div>
+        <div class="info-detail-val">Kottekudiyil Stores<br>Thrikkariyoor, Kerala 686692<br>Ernakulam District, India</div>
+      </div>
+    </div>
+    <div class="info-detail">
+      <div class="info-icon">🗺️</div>
+      <div class="info-detail-text">
+        <div class="info-detail-label">Area</div>
+        <div class="info-detail-val">Near Kothamangalam, Ernakulam<br>Accessible from Kothamangalam Rd</div>
+      </div>
+    </div>
+    <div class="info-detail">
+      <div class="info-icon">📱</div>
+      <div class="info-detail-text">
+        <div class="info-detail-label">Google Maps</div>
+        <div class="info-detail-val"><a href="https://maps.app.goo.gl/UhtM9dXAbR1AksHX8" target="_blank">Open in Google Maps ↗</a></div>
+      </div>
+    </div>
+    <a href="https://maps.app.goo.gl/UhtM9dXAbR1AksHX8" target="_blank" class="map-btn">
+      📍 Get Directions
+    </a>
+  </div>
+
+  <div class="info-hours">
+    <h2 class="hours-title">Opening Hours</h2>
+    <div class="hours-row">
+      <span class="hours-day">Monday</span>
+      <span class="hours-time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Tuesday</span>
+      <span class="hours-time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Wednesday</span>
+      <span class="hours-time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Thursday</span>
+      <span class="hours-time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Friday</span>
+      <span class="hours-time">7:00 AM – 9:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Saturday</span>
+      <span class="hours-time">7:00 AM – 9:00 PM <span class="hours-tag">Busy</span></span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Sunday</span>
+      <span class="hours-time">7:00 AM – 8:30 PM</span>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.78rem;color:#9a8070;line-height:1.6;">* Hours may vary on public holidays and festival seasons. Please call ahead to confirm.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Kottekudiyil <span>Stores</span></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+    <a href="https://maps.app.goo.gl/UhtM9dXAbR1AksHX8" target="_blank">Google Maps</a>
+  </div>
+  <div class="footer-copy">© 2026 Kottekudiyil Stores · Thrikkariyoor, Kerala 686692</div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll reveals
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Navbar shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.8rem 4rem';
+    } else {
+      nav.style.padding = '1.2rem 4rem';
+    }
+  });
+</script>
+</body>
+</html>
